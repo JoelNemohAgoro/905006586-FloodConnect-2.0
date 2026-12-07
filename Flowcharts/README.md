@@ -1,61 +1,54 @@
-```mermaid
-flowchart TD
-    A([Main]) --> B[/"Output: Display Main Menu"/]
-    B --> C[/"Input userType"/]
-    C --> D{userType = 1}
-    D -- True --> R[[ResidentModule]]
-    D -- False --> E{userType = 2}
-    E -- True --> AD[[AdministratorModule]]
-    E -- False --> F{userType = 3}
-    F -- True --> RT[[ResponseTeamModule]]
-    F -- False --> I[/"Output: Invalid selection"/]
-    R --> Z([End])
-    AD --> Z
-    RT --> Z
-    I --> Z
+# 5.0 Flowcharts
 
-    classDef term fill:#e5e7eb,stroke:#6b7280,color:#111
-    classDef io fill:#dbeafe,stroke:#3b82f6,color:#111
-    classDef dec fill:#fef3c7,stroke:#d97706,color:#111
-    classDef call fill:#ccfbf1,stroke:#0d9488,color:#111
-    class A,Z term
-    class B,C,I io
-    class D,E,F dec
-    class R,AD,RT call
-```mermaid
-flowchart TD
-    A([Main]) --> B[/"Input login details"/]
-    B --> C[/"Output: Display Assigned Tasks"/]
-    C --> D[/"Input Select Task"/]
-    D --> E["Set Status = In Progress"]
-    E --> F["Carry out assigned activity"]
-    F --> G["Set Status = Completed"]
-    G --> H["Save Task Info"]
-    H --> Z([End])
-    classDef term fill:#e5e7eb,stroke:#6b7280,color:#111
-    classDef io fill:#dbeafe,stroke:#3b82f6,color:#111
-    classDef proc fill:#dcfce7,stroke:#16a34a,color:#111
-    class A,Z term
-    class B,C,D io
-    class E,F,G,H proc
-```mermaid
-flowchart TD
-    A([Main]) --> B[/"Input Name, Location, Category, Description"/]
-    B --> C{detailsComplete = TRUE}
-    C -- False --> D[/"Output: Prompt Missing Details"/]
-    D --> B
-    C -- True --> E["Generate reportID"]
-    E --> F["Set Status = Pending"]
-    F --> G["Save Report"]
-    G --> H[/"Output: Display Confirmation"/]
-    H --> Z([End])
+The following flowcharts visually represent the algorithms and processes of the FloodConnect SL system. The diagrams use standard flowcharting shapes (Ovals for Start/End, Parallelograms for Input/Output, Diamonds for Decisions, and Rectangles for Processes).
 
-    classDef term fill:#e5e7eb,stroke:#6b7280,color:#111
-    classDef io fill:#dbeafe,stroke:#3b82f6,color:#111
-    classDef dec fill:#fef3c7,stroke:#d97706,color:#111
-    classDef proc fill:#dcfce7,stroke:#16a34a,color:#111
-    class A,Z term
-    class B,D,H io
-    class C dec
-    class E,F,G proc
-```
+### 5.1 Administrator Login and Report Verification
+
+```mermaid
+flowchart TD;
+    A([Start]) --> B[/Input username, password/];
+    B --> C{loginValid = TRUE?};
+    C -->|No| D[/Output "Access Denied"/];
+    D --> Z([End]);
+    C -->|Yes| E[/Output "Access Granted"/];
+    E --> F[/Input selectedReport/];
+    F --> G{Approve or Reject?};
+    G -->|Approve| H[/Input assignedTeam/];
+    H --> I[reportStatus = APPROVED];
+    G -->|Reject| J[reportStatus = REJECTED];
+    I --> K[Save reportStatus];
+    J --> K;
+    K --> Z;flowchart TD;
+    A([Start]) --> B[/Output "Display Main Menu"/];
+    B --> C[/Input userType/];
+    C --> D{userType = 1?};
+    D -->|Yes| E[/Output "Resident Module"/];
+    D -->|No| F{userType = 2?};
+    F -->|Yes| G[/Output "Admin Module"/];
+    F -->|No| H{userType = 3?};
+    H -->|Yes| I[/Output "Response Team Module"/];
+    H -->|No| J[/Output "Invalid Selection"/];
+    E --> K([End]);flowchart TD;
+    A([Start]) --> B[/Input residentName, location, incidentCategory, description/];
+    B --> C{detailsComplete = TRUE?};
+    C -->|No| D[/Output "Provide missing details"/];
+    D --> B;
+    C -->|Yes| E[Generate reportID];
+    E --> F[reportStatus = PENDING];
+    F --> G[Save report];
+    G --> H[/Output "Report Submitted. ID: ", reportID/];
+    H --> I([End]);flowchart TD;
+    A([Start]) --> B[/Input loginDetails/];
+    B --> C[/Output "Display Assigned Tasks"/];
+    C --> D[/Input selectedTask/];
+    D --> E[taskStatus = IN_PROGRESS];
+    E --> F[Save taskStatus];
+    F --> G[/Output "Status updated to In Progress"/];
+    G --> H[Carry out activity];
+    H --> I[taskStatus = COMPLETED];
+    I --> J[Save taskStatus];
+    J --> K[/Output "Task Completed"/];
+    K --> L([End]);
+    G --> K;
+    I --> K;
+    J --> K;
