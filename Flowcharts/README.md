@@ -1,51 +1,61 @@
-# 5.0 Flowcharts
-
-The following flowcharts visually represent the algorithms and processes of the FloodConnect SL system using Mermaid.js, a markdown-based diagramming tool supported by GitHub.
-
-### 5.1 Administrator Login and Report Verification
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input username and password/]
-    B --> C{loginValid = TRUE?}
-    C -->|No| D[Display Access Denied]
-    D --> Z([End])
-    C -->|Yes| E[Display Submitted Reports]
-    E --> F[/Select Report/]
-    F --> G{Approve or Reject?}
-    G -->|Approve| H[/Assign Response Team/]
-    H --> I[Set Status = Approved]
-    G -->|Reject| J[Set Status = Rejected]
-    I --> K[Save Report Status]
-    J --> K
-    K --> Zgraph TD
-    A([Start]) --> B[Display Main Menu]
-    B --> C[/Input userType/]
-    C --> D{userType = 1?}
-    D -->|Yes| E[Resident Module]
-    D -->|No| F{userType = 2?}
-    F -->|Yes| G[Administrator Module]
-    F -->|No| H{userType = 3?}
-    H -->|Yes| I[Response Team Module]
-    H -->|No| J[Display Invalid Selection]
-    E --> K([End])graph TD
-    A([Start]) --> B[/Input Name, Location, Category, Description/]
-    B --> C{detailsComplete = TRUE?}
-    C -->|No| D[Prompt Missing Details]
+flowchart TD
+    A([Main]) --> B[/"Output: Display Main Menu"/]
+    B --> C[/"Input userType"/]
+    C --> D{userType = 1}
+    D -- True --> R[[ResidentModule]]
+    D -- False --> E{userType = 2}
+    E -- True --> AD[[AdministratorModule]]
+    E -- False --> F{userType = 3}
+    F -- True --> RT[[ResponseTeamModule]]
+    F -- False --> I[/"Output: Invalid selection"/]
+    R --> Z([End])
+    AD --> Z
+    RT --> Z
+    I --> Z
+
+    classDef term fill:#e5e7eb,stroke:#6b7280,color:#111
+    classDef io fill:#dbeafe,stroke:#3b82f6,color:#111
+    classDef dec fill:#fef3c7,stroke:#d97706,color:#111
+    classDef call fill:#ccfbf1,stroke:#0d9488,color:#111
+    class A,Z term
+    class B,C,I io
+    class D,E,F dec
+    class R,AD,RT call
+```mermaid
+flowchart TD
+    A([Main]) --> B[/"Input login details"/]
+    B --> C[/"Output: Display Assigned Tasks"/]
+    C --> D[/"Input Select Task"/]
+    D --> E["Set Status = In Progress"]
+    E --> F["Carry out assigned activity"]
+    F --> G["Set Status = Completed"]
+    G --> H["Save Task Info"]
+    H --> Z([End])
+    classDef term fill:#e5e7eb,stroke:#6b7280,color:#111
+    classDef io fill:#dbeafe,stroke:#3b82f6,color:#111
+    classDef proc fill:#dcfce7,stroke:#16a34a,color:#111
+    class A,Z term
+    class B,C,D io
+    class E,F,G,H proc
+```mermaid
+flowchart TD
+    A([Main]) --> B[/"Input Name, Location, Category, Description"/]
+    B --> C{detailsComplete = TRUE}
+    C -- False --> D[/"Output: Prompt Missing Details"/]
     D --> B
-    C -->|Yes| E[Generate reportID]
-    E --> F[Set Status = Pending]
-    F --> G[Save Report]
-    G --> H[Display Confirmation]
-    H --> I([End])
-    G --> K
-    I --> K
-    J --> Kgraph TD
-    A([Start]) --> B[/Input login details/]
-    B --> C[Display Assigned Tasks]
-    C --> D[/Select Task/]
-    D --> E[Set Status = In Progress]
-    E --> F[Carry out assigned activity]
-    F --> G[Set Status = Completed]
-    G --> H[Save Task Info]
-    H --> I([End])
+    C -- True --> E["Generate reportID"]
+    E --> F["Set Status = Pending"]
+    F --> G["Save Report"]
+    G --> H[/"Output: Display Confirmation"/]
+    H --> Z([End])
+
+    classDef term fill:#e5e7eb,stroke:#6b7280,color:#111
+    classDef io fill:#dbeafe,stroke:#3b82f6,color:#111
+    classDef dec fill:#fef3c7,stroke:#d97706,color:#111
+    classDef proc fill:#dcfce7,stroke:#16a34a,color:#111
+    class A,Z term
+    class B,D,H io
+    class C dec
+    class E,F,G proc
+```
