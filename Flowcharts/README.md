@@ -28,10 +28,7 @@ graph TD
     F -->|No| H{userType = 3?}
     H -->|Yes| I[Response Team Module]
     H -->|No| J[Display Invalid Selection]
-    E --> K([End])
-    G --> K
-    I --> K
-    J --> Kgraph TD
+    E --> K([End])graph TD
     A([Start]) --> B[/Input Name, Location, Category, Description/]
     B --> C{detailsComplete = TRUE?}
     C -->|No| D[Prompt Missing Details]
@@ -40,7 +37,10 @@ graph TD
     E --> F[Set Status = Pending]
     F --> G[Save Report]
     G --> H[Display Confirmation]
-    H --> I([End])graph TD
+    H --> I([End])
+    G --> K
+    I --> K
+    J --> Kgraph TD
     A([Start]) --> B[/Input login details/]
     B --> C[Display Assigned Tasks]
     C --> D[/Select Task/]
